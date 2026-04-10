@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasper Detail Service</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+header {
+  background: linear-gradient(90deg,#000,#1a2a4f);
+  padding: 15px;
+  text-align: center;
+}
+
+header img {
+  max-height: 60px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: #111;
+}
+
+nav button {
+  flex: 1;
+  padding: 15px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: #1a2a4f;
+}
+
+.tab {
+  display: none;
+  padding: 30px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 22px;
+  border-left: 4px solid #1a2a4f;
+  padding-left: 10px;
+  margin: 30px 0 15px;
+}
+
+.highlight {
+  font-size: 20px;
+  font-style: italic;
+  text-align: center;
+  margin: 20px 0;
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: #1a2a4f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.contact-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+}
+
+.contact-bar a {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.phone { background: #1a2a4f; }
+.email { background: #333; }
+.line { background: #06c755; }
+
+@media(max-width:600px){
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <!-- ロゴ差し替え -->
+  <img src="logo.png" alt="ロゴ">
+</header>
+
+<nav>
+  <button onclick="showTab(0)">ご挨拶</button>
+  <button onclick="showTab(1)">SERVICE</button>
+  <button onclick="showTab(2)">お問い合わせ</button>
+</nav>
+
+<!-- タブ① -->
+<div class="tab active">
+
+  <div class="section-title">弊社ご挨拶</div>
+
+  <img src="ai-car1.jpg" alt="イメージ">
+
+  <p>
+  車・オートバイの洗車・磨き・コーティング施工。<br>
+  2020年より高級欧州車ディーラーで月100台超の経験と実績を経て2026年春、独立。<br>
+  洗車～磨き～コーティングまで一貫して施工いたします。
+  </p>
+
+  <div class="highlight">
+    『貴方の大切なお車・オートバイにさらなる輝きを。』
+  </div>
+
+  <div class="section-title">施工内容</div>
+
+  <img src="ai-car2.jpg" alt="施工イメージ">
+
+  <p>
+  コーティング施工・ガラスウロコ除去撥水・車内クリーニング・磨き・中古車商品化作業・手洗い洗車・ヘッドライトリペア 他
+  </p>
+
+  <div class="section-title">会社概要</div>
+
+  <p>
+  Jasper Detail Service<br><br>
+  代表者：山崎 碧<br>
+  対応可能地域：関東近郊全域<br>
+  電話番号：-<br>
+  事業内容：コーティング施工・ガラスウロコ除去撥水・車内クリーニング・磨き・中古車商品化作業・手洗い洗車・ヘッドライトリペア 他
+  </p>
+
+</div>
+
+<!-- タブ② -->
+<div class="tab">
+
+  <div class="section-title">SERVICE</div>
+
+  <div class="grid">
+    <img src="before1.jpg" alt="before">
+    <img src="after1.jpg" alt="after">
+    <img src="before2.jpg" alt="before">
+    <img src="after2.jpg" alt="after">
+  </div>
+
+  <img src="bike.jpg" alt="バイク">
+
+</div>
+
+<!-- タブ③ -->
+<div class="tab">
+
+  <div class="section-title">お問い合わせ</div>
+
+  <img src="ai-car3.jpg" alt="イメージ">
+
+  <form class="contact-form">
+    <input type="text" placeholder="お名前">
+    <input type="email" placeholder="メールアドレス">
+    <textarea rows="5" placeholder="お問い合わせ内容"></textarea>
+    <button type="submit">送信</button>
+  </form>
+
+</div>
+
+<!-- 固定ボタン -->
+<div class="contact-bar">
+  <a href="tel:" class="phone">📞 電話</a>
+  <a href="mailto:" class="email">✉ メール</a>
+  <a href="#" class="line">LINE</a>
+</div>
+
+<script>
+function showTab(index){
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  tabs[index].classList.add('active');
+}
+</script>
+
+</body>
+</html>
